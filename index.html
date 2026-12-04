@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GOLDEN BRIDGE MONEY TRANSFER</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top-header">
+    <div class="header-top-row">
+      <span class="pair-badge">TH 🇹🇭 ↔ MM 🇲🇲</span>
+      <span id="connectionStatus" class="status-pill">Connecting...</span>
+    </div>
+    <h1>GOLDEN BRIDGE MONEY TRANSFER</h1>
+    <p id="lastUpdated" class="last-updated">နောက်ဆုံးပြင်ဆင်ချိန်: -</p>
+  </header>
+
+  <main class="container">
+    <!-- Main Page Section -->
+    <section id="page-main" class="page active">
+      <div class="rate-grid">
+        <div class="rate-card gold-card">
+          <div class="rate-label">Golden Bridge Rate</div>
+          <div id="gbRateDisplay" class="rate-value">140.00</div>
+          <div class="rate-sub">1 THB = MMK</div>
+        </div>
+        <div class="rate-card navy-card">
+          <div class="rate-label">Custom Rate</div>
+          <div id="customRateDisplay" class="rate-value">140.00</div>
+          <div class="rate-sub">Special Rate</div>
+        </div>
+      </div>
+
+      <div class="active-rate-banner">
+        <span>လက်ရှိသုံးနေသော Rate:</span>
+        <strong id="activeRateText">140.00 MMK</strong>
+      </div>
+
+      <!-- Transaction Level -->
+      <div class="card">
+        <h2 class="section-title"><span class="accent-bar"></span>Transaction Level</h2>
+        <div class="level-grid" id="levelButtons">
+          <button type="button" class="level-btn active" data-level="Standard">Standard</button>
+          <button type="button" class="level-btn" data-level="VIP / Custom">VIP /<br>Custom</button>
+          <button type="button" class="level-btn" data-level="Bulk">Bulk</button>
+        </div>
+      </div>
+
+      <!-- Payment Method -->
+      <div class="card">
+        <h2 class="section-title"><span class="accent-bar"></span>Payment Method</h2>
+        <div class="payment-grid" id="paymentButtons">
+          <button type="button" class="pay-btn" data-method="KBZPay">KBZPay</button>
+          <button type="button" class="pay-btn active-green" data-method="WavePay">WavePay</button>
+          <button type="button" class="pay-btn" data-method="Banking">Banking</button>
+          <button type="button" class="pay-btn" data-method="Cash">Cash</button>
+        </div>
+
+        <div id="paymentDetailsBox" class="payment-info-box">
+          <h3 id="payTitle">WavePay အချက်အလက်</h3>
+          <div class="info-row">
+            <span>Name:</span>
+            <strong id="payName">M. M. K</strong>
+          </div>
+          <div class="info-row">
+            <span>အကောင့် / ဖုန်းနံပါတ်:</span>
+            <strong id="payAccount">09971132629</strong>
+          </div>
+          <button type="button" class="copy-btn" onclick="copyText('payAccount')">Copy</button>
+
+          <div class="info-row mt-10">
+            <span>Viber ဖုန်းနံပါတ်:</span>
+            <strong id="payViber">0949413209</strong>
+            <button type="button" class="copy-btn small-copy" onclick="copyText('payViber')">Copy</button>
+          </div>
+
+          <p class="slip-note">ငွေလွှဲပြီးပါက Viber မှ Slip ပို့ပေးပါ။</p>
+          <a id="viberLinkBtn" href="viber://chat?number=95949413209" class="viber-btn">Viber ဆက်သွယ်ရန်</a>
+        </div>
+      </div>
+
+      <!-- Currency Calculator -->
+      <div class="card">
+        <h2 class="section-title"><span class="accent-bar"></span>Currency Calculator</h2>
+        <div class="calc-group">
+          <label for="thbInput">ပို့မည့်ငွေ (THB 🇹🇭)</label>
+          <input type="number" id="thbInput" placeholder="0.00" step="any" />
+        </div>
+        <div class="calc-group">
+          <label for="mmkInput">ရရှိမည့်ငွေ (MMK 🇲🇲)</label>
+          <input type="number" id="mmkInput" placeholder="0.00" step="any" />
+        </div>
+        <div class="calc-summary">
+          <div>Send: <strong id="summarySend">0.00 THB</strong></div>
+          <div>Receive: <strong id="summaryReceive">0.00 MMK</strong></div>
+          <div>Selection: <strong id="summarySelection">WavePay • Standard</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Top Up Section -->
+    <section id="page-topup" class="page">
+      <div class="card">
+        <h2 class="section-title"><span class="accent-bar"></span>Top Up (Rate Preview Only)</h2>
+        <p class="muted-note">
+          လိုင်စင်ရ Payment Provider မချိတ်ဆက်ရသေးသဖြင့် ဤနေရာသည် တွက်ချက်မှု ကြည့်ရန်သာဖြစ်ပြီး တကယ်ငွေပေးချေခြင်း မလုပ်ဆောင်ပါ။
+        </p>
+        <div class="calc-group">
+          <label for="topupThbInput">ပမာဏ (THB)</label>
+          <input type="number" id="topupThbInput" value="1000" step="any" />
+        </div>
+        <button type="button" id="topupCalcBtn" class="primary-btn">တွက်ကြည့်ရန်</button>
+        <div id="topupResult" class="result-box">ရရှိမည့်ပမာဏ: 0.00 MMK</div>
+      </div>
+    </section>
+
+    <!-- Account & Admin Section -->
+    <section id="page-account" class="page">
+      <div class="card">
+        <h2 class="section-title"><span class="accent-bar"></span>Account & Admin</h2>
+        <p class="muted-note">
+          Customer များ Login မဝင်ဘဲ Rate ကြည့်နိုင်ပါသည်။ Admin ခွင့်ပြုထားသော Account များသာ ဝင်နိုင်ပြီး ကိုယ်တိုင် Register လုပ်ခွင့်မရှိပါ။
+        </p>
+        <div class="status-line">Status: <strong id="authStatus">Guest (Rate Viewer)</strong></div>
+        <div class="calc-group">
+          <label for="loginEmail">Email</label>
+          <input type="email" id="loginEmail" placeholder="admin@example.com" />
+        </div>
+        <div class="calc-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" placeholder="........" />
+        </div>
+        <div class="btn-row">
+          <button type="button" id="loginBtn" class="primary-btn">Login</button>
+          <button type="button" id="logoutBtn" class="secondary-btn">Logout</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title"><span class="accent-bar"></span>Admin Controls</h2>
+        <div class="calc-group">
+          <label for="adminGbRate">Golden Bridge Rate</label>
+          <input type="number" id="adminGbRate" step="any" />
+        </div>
+        <div class="calc-group">
+          <label for="adminCustomRate">Custom Rate</label>
+          <input type="number" id="adminCustomRate" step="any" />
+        </div>
+        <div class="calc-group">
+          <label for="adminLevelRate">Selected Level Rate (Optional)</label>
+          <input type="number" id="adminLevelRate" placeholder="Base rate သုံးရန် လွှတ်ထားပါ" step="any" />
+        </div>
+        <button type="button" id="saveRatesBtn" class="primary-btn">Save Rates</button>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title"><span class="accent-bar"></span>Customer Account Management</h2>
+        <div class="calc-group">
+          <label for="approvedCustomerEmail">Approved Customer Email</label>
+          <input type="email" id="approvedCustomerEmail" placeholder="customer@example.com" />
+        </div>
+        <button type="button" id="addCustomerBtn" class="secondary-btn">Add Customer</button>
+      </div>
+    </section>
+
+    <!-- Support Section -->
+    <section id="page-support" class="page">
+      <div class="card">
+        <h2 class="section-title"><span class="accent-bar"></span>Support</h2>
+        <p>Thailand 🇹🇭 ↔ Myanmar 🇲🇲 ငွေလဲနှုန်း အကူအညီ။</p>
+        <p class="mt-10">Viber ဖုန်းနံပါတ်: <strong>0949413209</strong></p>
+        <a href="viber://chat?number=95949413209" class="viber-btn mt-10">Viber ဆက်သွယ်ရန်</a>
+      </div>
+    </section>
+
+    <!-- Settings Section -->
+    <section id="page-settings" class="page">
+      <div class="card">
+        <h2 class="section-title"><span class="accent-bar"></span>Settings</h2>
+        <div class="calc-group">
+          <label for="defaultRateSelect">Default Rate</label>
+          <select id="defaultRateSelect">
+            <option value="golden">Golden Bridge Rate</option>
+            <option value="custom">Custom Rate</option>
+          </select>
+        </div>
+        <button type="button" id="backToMainBtn" class="secondary-btn">Main Page သို့</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button type="button" class="nav-btn active" data-target="page-main">Main</button>
+    <button type="button" class="nav-btn" data-target="page-topup">Top Up</button>
+    <button type="button" class="nav-btn" data-target="page-account">Account</button>
+    <button type="button" class="nav-btn" data-target="page-support">Support</button>
+    <button type="button" class="nav-btn" data-target="page-settings">Settings</button>
+  </nav>
+
+  <!-- Firebase Compat SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+
