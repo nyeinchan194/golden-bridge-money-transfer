@@ -1,0 +1,9 @@
+{
+  "name": "GOLDEN BRIDGE MONEY TRANSFER",
+  "short_name": "GoldenBridge",
+  "description": "Thailand to Myanmar currency exchange rate calculator and transfer info.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b1938",
+  "theme_color": "#0b1938"
+}
