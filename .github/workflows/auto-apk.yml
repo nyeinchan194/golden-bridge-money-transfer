@@ -20,6 +20,7 @@ jobs:
 
       - name: Build APK
         run: |
+          set -e
           npm install -g @bubblewrap/cli
           JDK_DIR="${JAVA_HOME:-${{ steps.java.outputs.path }}}"
           SDK_DIR="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
@@ -30,17 +31,35 @@ jobs:
             "androidSdkPath": "$SDK_DIR"
           }
           EOF
+          yes | "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" --licenses || yes | "$SDK_DIR/cmdline-tools/"*/bin/sdkmanager --licenses || true
           mkdir -p apk_out
           cd apk_out
-          yes "" | bubblewrap init --manifest=https://nyeinchan194.github.io/golden-bridge-money-transfer/manifest.json || true
-          yes "" | bubblewrap build || true
-          find . -name "*.apk" -exec cp {} /tmp/app-output.apk \; || true
+          cat <<EOF > twa-manifest.json
+          {
+            "packageId": "io.github.nyeinchan194.goldenbridge",
+            "host": "nyeinchan194.github.io",
+            "name": "GoldenBridge",
+            "launcherName": "GoldenBridge",
+            "display": "standalone",
+            "themeColor": "#0B132B",
+            "navigationColor": "#0B132B",
+            "backgroundColor": "#0B132B",
+            "startUrl": "/golden-bridge-money-transfer/",
+            "iconUrl": "https://nyeinchan194.github.io/golden-bridge-money-transfer/icon-512x512.png",
+            "splashScreenFadeOutDuration": 300,
+            "enableNotifications": false,
+            "shortcuts": [],
+            "minSdkVersion": 21
+          }
+          EOF
+          bubblewrap update --skipPwaValidation || true
+          yes | bubblewrap build --skipPwaValidation
+          find . -name "*.apk" -exec cp {} /tmp/app-output.apk \;
+          ls -lh /tmp/app-output.apk
 
       - name: Upload Artifact
-        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: golden-bridge-apk
           path: /tmp/app-output.apk
-          if-no-files-found: warn
 
