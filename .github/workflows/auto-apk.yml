@@ -7,14 +7,12 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    env:
-      JAVA_HOME: /usr/lib/jvm/temurin-17-jdk-amd64
-      ANDROID_HOME: /usr/local/lib/android/sdk
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
 
       - name: Setup Java 17
+        id: java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -23,10 +21,19 @@ jobs:
       - name: Build APK
         run: |
           npm install -g @bubblewrap/cli
+          JDK_DIR="${JAVA_HOME:-${{ steps.java.outputs.path }}}"
+          SDK_DIR="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          mkdir -p "$HOME/.bubblewrap"
+          cat <<EOF > "$HOME/.bubblewrap/config.json"
+          {
+            "jdkPath": "$JDK_DIR",
+            "androidSdkPath": "$SDK_DIR"
+          }
+          EOF
           mkdir -p apk_out
           cd apk_out
-          printf "No\nNo\nNo\nNo\nNo\nNo\nNo\nNo\n" | bubblewrap init --manifest=https://nyeinchan194.github.io/golden-bridge-money-transfer/manifest.json || true
-          printf "No\nNo\nNo\nNo\nNo\nNo\nNo\nNo\n" | bubblewrap build || true
+          yes "" | bubblewrap init --manifest=https://nyeinchan194.github.io/golden-bridge-money-transfer/manifest.json || true
+          yes "" | bubblewrap build || true
           find . -name "*.apk" -exec cp {} /tmp/app-output.apk \; || true
 
       - name: Upload Artifact
@@ -36,5 +43,4 @@ jobs:
           name: golden-bridge-apk
           path: /tmp/app-output.apk
           if-no-files-found: warn
-
 
